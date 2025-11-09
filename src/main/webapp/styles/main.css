@@ -1,0 +1,547 @@
+@import url(https://fonts.googleapis.com/css?family=Roboto:400,300,500,700);
+
+/* --- Modern Dark Theme Palette (Your palette) --- */
+:root {
+  --bg-primary: #1a1d21;
+  --bg-secondary: #21252b;
+  --bg-tertiary: #383d46;
+  --text-primary: #f0f0f0;
+  --text-secondary: #a0a0a0;
+  --accent: #00b5ad;
+  --accent-hover: #00dfd5;
+  --border-color: #4a4a4a;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+html {
+  box-sizing: border-box;
+}
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 1.5rem; /* Added overall padding */
+}
+
+/* --- Background Canvas --- */
+.ag-canvas {
+  display: flex;
+  align-items: center;
+  position: relative;
+  visibility: visible;
+  width: 100%;
+  height: 100%;
+  padding: 1rem; /* Adjusted padding */
+  opacity: 1;
+  transition: opacity 0.5s;
+  z-index: -1;
+  margin-top: -90px;
+}
+.ag-canvas_svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  margin-left: 1rem;
+}
+.ag-canvas_svg path {
+  fill: var(--bg-tertiary); /* Changed from bg-secondary for more contrast */
+  fill-opacity: 1;
+  stroke: var(--bg-primary);
+  stroke-opacity: 1;
+  stroke-width: 0.5;
+  transition: all 0.3s ease; /* Transition 'all' for hover */
+}
+
+/* --- NEW: SVG Hover Interaction --- */
+.ag-canvas_svg path:hover {
+  fill: var(--accent);
+  fill-opacity: 0.8;
+}
+
+@media screen and (max-width: 767px) {
+  .ag-canvas {
+    flex-flow: row wrap;
+    height: auto;
+    padding: 4rem 1rem 1rem;
+  }
+  .ag-canvas_svg {
+    max-height: calc(100% - 6rem);
+    margin-left: 0;
+  }
+}
+
+/* --- Modern Form Elements --- */
+input[type="text"] { /* Made selector more specific */
+  font-family: "Roboto", sans-serif;
+  outline: 0;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin: 0 0 15px;
+  padding: 15px;
+  box-sizing: border-box;
+  font-size: 14px;
+  padding-left: 21px;
+  transition: all 0.3s ease;
+}
+input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px -2px var(--accent); /* Softened glow */
+}
+
+button {
+  font-family: "Roboto", sans-serif;
+  text-transform: uppercase;
+  font-weight: 700;
+  outline: 0;
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 15px;
+  color: #ffffff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+button:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 2px 8px var(--shadow-color);
+  transform: translateY(-2px);
+}
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px var(--shadow-color);
+}
+
+.total-count {
+  font-family: "Roboto", sans-serif;
+  color: var(--text-secondary); /* Dimmer text */
+  position: absolute;
+  padding: 15px;
+  left: 0;
+  bottom: 0;
+  font-size: 1.5rem; /* Made larger */
+  font-weight: 300;
+}
+
+/* --- Modern Dark Tab View --- */
+.tab-view {
+  margin: 0 0 2rem 0; /* Added bottom margin */
+  padding: 0;
+  border: 0;
+  outline: none;
+  font-size: 0;
+  text-align: left;
+}
+.tab-view > input {
+  position: absolute;
+  display: none;
+}
+.tab-view > label {
+  position: relative;
+  display: inline-block;
+  margin: 4px; /* Added margin for spacing */
+  padding: 10px 18px; /* Adjusted padding */
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+
+  /* --- NEW: Pill/Tag Style --- */
+  /* We rely on the inline style for background-color */
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5; /* Use line-height instead of fixed height */
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+}
+.tab-view > label i {
+  display: block;
+  float: left;
+  margin: 0 8px 0 -2px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  font-family: FontAwesome;
+  font-style: normal;
+  font-size: 17px;
+}
+.tab-view > label:hover {
+  /* Keep background behavior from user CSS */
+  color: var(--text-primary);
+  /* NEW: Add interactive hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+  filter: brightness(1.15); /* Brightens the inline color */
+}
+
+/* --- NEW: Special style for the 'Add' button */
+.tab-view > label[for="tab"] {
+  background-color: var(--bg-tertiary) !important;
+  border: 1px dashed var(--accent);
+  box-shadow: none;
+}
+.tab-view > label[for="tab"]:hover {
+  background-color: var(--accent) !important;
+  color: #fff;
+  border-style: solid;
+}
+
+
+.tab-view > input:checked + label {
+  cursor: default;
+  /* NEW: Use a shadow/glow to indicate "checked" */
+  /* This stacks shadows: 1 inner, 1 white, 1 accent */
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.5),
+              0 0 0 3px var(--bg-primary),
+              0 0 0 5px var(--accent-hover);
+  filter: brightness(1.1);
+  transform: translateY(0);
+}
+.tab-view > ul {
+  /* This logic is unused by index.jsp, but kept per request */
+  list-style: none;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  font-size: 13px;
+  background: var(--bg-secondary);
+  border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
+  text-align: left;
+}
+.tab-view > ul > li {
+  position: absolute;
+  width: 100%;
+  overflow: auto;
+  padding: 30px 40px 40px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: all 0.5s;
+}
+
+/* --- NEW: Style for the country add form --- */
+form[action*="/add"] {
+  display: flex;
+  max-width: 700px;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+form[action*="/add"] input[type="text"] {
+  flex-grow: 1; /* Make input take available space */
+  margin: 0;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  border-right: 0; /* Remove border between input and button */
+}
+form[action*="/add"] input[type="text"]:focus {
+  /* Keep focus ring inside the element */
+  box-shadow: inset 0 0 8px -2px var(--accent);
+}
+form[action*="/add"] button {
+  margin: 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+
+/* --- Tab Content Switching (Original Logic) --- */
+/* Kept as requested, even if unused by index.jsp */
+.tab-view > .tab-content-first:checked ~ ul .tab-content-first,
+.tab-view > .tab-content-2:checked ~ ul .tab-content-2,
+.tab-view > .tab-content-3:checked ~ ul .tab-content-3,
+.tab-view > .tab-content-4:checked ~ ul .tab-content-4,
+.tab-view > .tab-content-5:checked ~ ul .tab-content-5,
+.tab-view > .tab-content-6:checked ~ ul .tab-content-6,
+.tab-view > .tab-content-7:checked ~ ul .tab-content-7,
+.tab-view > .tab-content-8:checked ~ ul .tab-content-8,
+.tab-view > .tab-content-9:checked ~ ul .tab-content-9,
+.tab-view > .tab-content-last:checked ~ ul .tab-content-last {
+  z-index: 1;
+  top: 0;
+  left: 0;
+  opacity: 1;
+  transform: scale(1, 1) rotate(0deg);
+}
+.tab-view-height-auto > ul {
+  height: auto !important;
+}
+.tab-view-height-auto > ul > li {
+  position: static;
+  display: none;
+  height: auto !important;
+}
+.tab-view-height-auto > .tab-content-first:checked ~ ul .tab-content-first,
+.tab-view-height-auto > .tab-content-2:checked ~ ul .tab-content-2,
+.tab-view-height-auto > .tab-content-3:checked ~ ul .tab-content-3,
+.tab-view-height-auto > .tab-content-4:checked ~ ul .tab-content-4,
+.tab-view-height-auto > .tab-content-5:checked ~ ul .tab-content-5,
+.tab-view-height-auto > .tab-content-6:checked ~ ul .tab-content-6,
+.tab-view-height-auto > .tab-content-7:checked ~ ul .tab-content-7,
+.tab-view-height-auto > .tab-content-8:checked ~ ul .tab-content-8,
+.tab-view-height-auto > .tab-content-9:checked ~ ul .tab-content-9,
+.tab-view-height-auto > .tab-content-last:checked ~ ul .tab-content-last {
+  display: block;
+}
+
+/* --- Dark Theme Grid & Typography (Original) --- */
+.tab-view .grid-row {
+  margin-top: 20px;
+}
+.tab-view .grid-row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.tab-view .grid-row:first-child {
+  margin-top: 0;
+}
+.tab-view .grid-col {
+  display: block;
+  float: left;
+  margin-left: 2%;
+}
+.tab-view .grid-col:first-child {
+  margin-left: 0;
+}
+.tab-view .grid-col .inner {
+  padding: 10px 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  text-align: center;
+}
+.tab-view .grid-col-1 {
+  width: 15%;
+}
+.tab-view .grid-col-2 {
+  width: 32%;
+}
+.tab-view .grid-col-3 {
+  width: 49%;
+}
+.tab-view .grid-col-4 {
+  width: 66%;
+}
+.tab-view .grid-col-5 {
+  width: 83%;
+}
+.tab-view .grid-col-offset-1 {
+  margin-left: 19%;
+}
+.tab-view .grid-col-offset-1:first-child {
+  margin-left: 17%;
+}
+.tab-view .grid-col-offset-2 {
+  margin-left: 36%;
+}
+.tab-view .grid-col-offset-2:first-child {
+  margin-left: 34%;
+}
+.tab-view .grid-col-offset-3 {
+  margin-left: 53%;
+}
+.tab-view .grid-col-offset-3:first-child {
+  margin-left: 51%;
+}
+.tab-view .grid-col-offset-4 {
+  margin-left: 70%;
+}
+.tab-view .grid-col-offset-4:first-child {
+  margin-left: 68%;
+}
+.tab-view .grid-col-offset-5:first-child {
+  margin-left: 85%;
+}
+.tab-view .typography {
+  color: var(--text-secondary);
+}
+.tab-view .typography h1,
+.tab-view .typography h2,
+.tab-view .typography h3,
+.tab-view .typography h4,
+.tab-view .typography h5,
+.tab-view .typography h6 {
+  margin: 40px 0 0 0;
+  padding: 0;
+  text-align: left;
+  color: var(--text-primary);
+}
+.tab-view .typography h1 {
+  font-size: 40px;
+  line-height: 60px;
+  text-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+}
+.tab-view .typography h2 {
+  font-size: 32px;
+  line-height: 48px;
+  text-shadow: 2px 2px rgba(0, 0, 0, 0.1);
+}
+.tab-view .typography h3 {
+  font-size: 26px;
+  line-height: 38px;
+  text-shadow: 1px 1px rgba(0, 0, 0, 0.1);
+}
+.tab-view .typography h4 {
+  font-size: 20px;
+  line-height: 30px;
+}
+.tab-view .typography h5 {
+  font-size: 15px;
+  line-height: 23px;
+  text-transform: uppercase;
+}
+.tab-view .typography h6 {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.tab-view .typography p {
+  margin: 20px 0 0 0;
+  padding: 0;
+  line-height: 20px;
+  text-align: left;
+}
+.tab-view .typography ul,
+.tab-view .typography ol {
+  list-style: none;
+  margin: 20px 0 0 0;
+  padding: 0;
+}
+.tab-view .typography li {
+  position: relative;
+  margin-top: 5px;
+  padding-left: 20px;
+}
+.tab-view .typography li ul,
+.tab-view .typography li ol {
+  margin-top: 5px;
+}
+.tab-view .typography ul li:before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 6px;
+  height: 4px;
+  background: var(--accent);
+}
+.tab-view .typography ol {
+  counter-reset: list1;
+}
+.tab-view .typography ol > li:before {
+  counter-increment: list1;
+  content: counter(list1) ".";
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.tab-view .typography a {
+  text-decoration: none;
+  color: var(--accent);
+  transition: all 0.2s ease;
+}
+.tab-view .typography a:hover {
+  text-decoration: underline;
+  color: var(--accent-hover);
+}
+.tab-view .typography .pic {
+  padding: 4px;
+  border: 1px dotted var(--border-color);
+  border-radius: var(--radius-sm);
+}
+.tab-view .typography .pic img {
+  display: block;
+  border-radius: var(--radius-sm);
+}
+.tab-view .typography .pic-right {
+  float: right;
+  margin: 0 0 10px 20px;
+}
+.tab-view .typography .link {
+  text-decoration: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+.tab-view .typography .link:hover {
+  text-decoration: underline;
+  color: var(--accent-hover);
+}
+.tab-view .typography h1:first-child,
+.tab-view .typography h2:first-child,
+.tab-view .typography h3:first-child,
+.tab-view .typography h4:first-child,
+.tab-view .typography h5:first-child,
+.tab-view .typography h6:first-child,
+.tab-view .typography p:first-child {
+  margin-top: 0;
+}
+.tab-view .typography .text-center {
+  text-align: center;
+}
+.tab-view .typography .text-right {
+  text-align: right;
+}
+
+/* --- Tab Effects (Original) --- */
+.tab-view-steps > label {
+  cursor: default;
+}
+.tab-view-effect-scale > ul > li {
+  transform: scale(0.1, 0.1);
+}
+.tab-view-effect-rotate > ul > li {
+  transform: rotate(180deg);
+}
+.tab-view-effect-slide-top > ul > li {
+  top: -40px;
+}
+.tab-view-effect-slide-right > ul > li {
+  left: 80px;
+}
+.tab-view-effect-slide-bottom > ul > li {
+  top: 40px;
+}
+.tab-view-effect-slide-left > ul > li {
+  left: -80px;
+}
+
+/* --- Original overrides (Kept) --- */
+.tab-view-steps > label:hover {
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+.spacer {
+  margin-bottom: 20px;
+}
+
+@media screen and (max-width: 767px) {
+  .tab-view-theme-5 > input:checked + label:after {
+    display: none;
+  }
+}

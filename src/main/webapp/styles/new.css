@@ -1,0 +1,184 @@
+@import url(https://fonts.googleapis.com/css?family=Roboto:400,300,500,700);
+
+* {
+  box-sizing: border-box;
+}
+
+/* --- NEW: Modern Centering Layout --- */
+/* This will override the body style from main.css */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  /* Background and color are inherited from main.css */
+}
+
+/* --- NEW: Form Card --- */
+form {
+  background: var(--bg-secondary);
+  padding: 2rem 2.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 30px var(--shadow-color);
+  width: 100%;
+  max-width: 450px;
+}
+
+/* --- NEW: Form Typography --- */
+h1 {
+  font-weight: 300;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+p {
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* --- NEW: Form Element Overrides --- */
+/* Style the text input to pop from the card bg */
+form input[type="text"] {
+  background: var(--bg-tertiary);
+  border-color: var(--bg-tertiary);
+}
+form input[type="text"]:focus {
+  background: var(--bg-tertiary);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px -2px var(--accent);
+}
+/* Make the button full-width */
+form button {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+
+/* --- Your Original Radio Styles (Kept as-is) --- */
+input[type="radio"] {
+  display: none;
+}
+label {
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+label span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover States (Grow + Glow) */
+label:hover span {
+  transform: scale(1.25);
+}
+label:hover span.red {
+  box-shadow: 0 0 10px #db2828;
+}
+label:hover span.orange {
+  box-shadow: 0 0 10px #f2711c;
+}
+label:hover span.yellow {
+  box-shadow: 0 0 10px #fbbd08;
+}
+label:hover span.olive {
+  box-shadow: 0 0 10px #b5cc18;
+}
+label:hover span.green {
+  box-shadow: 0 0 10px #21ba45;
+}
+label:hover span.teal {
+  box-shadow: 0 0 10px #00b5ad;
+}
+label:hover span.blue {
+  box-shadow: 0 0 10px #2185d0;
+}
+label:hover span.violet {
+  box-shadow: 0 0 10px #6435c9;
+}
+label:hover span.purple {
+  box-shadow: 0 0 10px #a333c8;
+}
+label:hover span.pink {
+  box-shadow: 0 0 10px #e03997;
+}
+
+/* Checked States (Grow + Bright Border + Strong Glow) */
+input[type="radio"]:checked + label span {
+  transform: scale(1.15);
+  border: 2px solid #ffffff;
+}
+input[type="radio"]:checked + label .red {
+  box-shadow: 0 0 15px 3px #db2828;
+}
+input[type="radio"]:checked + label .orange {
+  box-shadow: 0 0 15px 3px #f2711c;
+}
+input[type="radio"]:checked + label .yellow {
+  box-shadow: 0 0 15px 3px #fbbd08;
+}
+input[type="radio"]:checked + label .olive {
+  box-shadow: 0 0 15px 3px #b5cc18;
+}
+input[type="radio"]:checked + label .green {
+  box-shadow: 0 0 15px 3px #21ba45;
+}
+input[type="radio"]:checked + label .teal {
+  box-shadow: 0 0 15px 3px #00b5ad;
+}
+input[type="radio"]:checked + label .blue {
+  box-shadow: 0 0 15px 3px #2185d0;
+}
+input[type="radio"]:checked + label .violet {
+  box-shadow: 0 0 15px 3px #6435c9;
+}
+input[type="radio"]:checked + label .purple {
+  box-shadow: 0 0 15px 3px #a333c8;
+}
+input[type="radio"]:checked + label .pink {
+  box-shadow: 0 0 15px 3px #e03997;
+}
+
+/* Background Colors */
+label span.red {
+  background: #db2828;
+}
+label span.orange {
+  background: #f2711c;
+}
+label span.yellow {
+  background: #fbbd08;
+}
+label span.olive {
+  background: #b5cc18;
+}
+label span.green {
+  background: #21ba45;
+}
+label span.teal {
+  background: #00b5ad;
+}
+label span.blue {
+  background: #2185d0;
+}
+label span.violet {
+  background: #6435c9;
+}
+label span.purple {
+  background: #a333c8;
+}
+label span.pink {
+  background: #e03997;
+}
